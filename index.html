@@ -1,0 +1,389 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories ❤️</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .photo-screen {
+            min-height: 100vh;
+            width: 100%;
+            background: #000;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-screen img {
+            width: 100%;
+            height: 100vh;
+            object-fit: contain;
+        }
+
+        .photoNextBtn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #ff4f91;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .photoNextBtn:hover {
+            background: #e52d75;
+        }
+
+        .page-content {
+            text-align: center;
+            padding: 30px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        input {
+            padding: 12px;
+            margin: 12px;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .page-button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 20px;
+            background: #ff4f91;
+            color: white;
+            font-size: 16px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. Welcome Page -->
+    <section id="welcome" class="screen active">
+        <div class="page-content">
+            <h1>Welcome ❤️</h1>
+            <p>One small surprise for you...</p>
+
+            <div class="countdown-card">
+                <p class="countdown-heading">A new year is almost here ✨</p>
+                <div id="newYearCountdown" class="countdown">
+                    Loading...
+                </div>
+                <p class="countdown-year">2027 ❤️</p>
+            </div>
+
+            <button id="openBtn" class="page-button">Open ❤️</button>
+        </div>
+    </section>
+
+    <!-- 2. Apology Letter -->
+    <section id="letterPage" class="screen">
+        <div class="page-content letter-card">
+            <div class="letter-decoration">💌</div>
+
+            <h1>One Small Letter 💌</h1>
+
+            <p>
+                Mama, indha letter unakaga.
+                Namma past la nadantha sila things ku
+                sorry sollanum nu thonuchu.
+            </p>
+
+            <p>
+                Enna mistakes irundhalum,
+                adha accept panni better ah move forward
+                aaganum nu aasai paduren.
+            </p>
+
+            <p>
+                Namma memories enaku romba special.
+                Indha small surprise ah paaru mama ❤️
+            </p>
+
+            <button id="letterNextBtn" class="page-button">
+                Next →
+            </button>
+        </div>
+    </section>
+
+    <!-- 3. Password Page -->
+    <section id="passwordPage" class="screen">
+        <div class="page-content">
+            <h1>Secret Password 🔐</h1>
+            <p>Enter the password to continue mama</p>
+
+            <input
+                type="password"
+                id="mainPassword"
+                placeholder="Enter password"
+            >
+
+            <p id="passwordError" class="error"></p>
+
+            <button id="passwordBtn" class="page-button">
+                Unlock ❤️
+            </button>
+        </div>
+    </section>
+
+    <!-- 4. First Question -->
+    <section id="questionOne" class="screen">
+        <div class="page-content">
+            <h1>One Question ❤️</h1>
+
+            <p>Epo namba first first Thiruthani ponom mama?</p>
+
+            <input
+                type="text"
+                id="answerOne"
+                placeholder="Enter your answer"
+            >
+
+            <p id="answerOneError" class="error"></p>
+
+            <button id="answerOneBtn" class="page-button">
+                Submit
+            </button>
+        </div>
+    </section>
+
+    <!-- 5. Second Question -->
+    <section id="questionTwo" class="screen">
+        <div class="page-content">
+            <h1>One More Question 🌸</h1>
+
+            <p>First first epo enaku poo vechi vita mama?</p>
+
+            <input
+                type="text"
+                id="answerTwo"
+                placeholder="Enter your answer"
+            >
+
+            <p id="answerTwoError" class="error"></p>
+
+            <button id="answerTwoBtn" class="page-button">
+                Submit
+            </button>
+        </div>
+    </section>
+
+    <!-- 6. Congratulations -->
+    <section id="congratsPage" class="screen">
+        <div class="page-content">
+            <h1>Congratulations! 🎉</h1>
+            <p>Correct answers mama ❤️</p>
+            <p>Now let's see our memories!</p>
+
+            <button id="memoriesStartBtn" class="page-button">
+                See Our Memories →
+            </button>
+        </div>
+    </section>
+
+    <!-- 7. Secret Envelope Page -->
+    <section id="envelopePage" class="screen">
+        <div class="page-content envelope-card">
+
+            <div class="envelope-icon">💌</div>
+
+            <h1>A Little Secret For You</h1>
+
+            <p>
+                Before seeing our memories,
+                open this little surprise mama ❤️
+            </p>
+
+            <button id="openEnvelopeBtn" class="page-button">
+                Open Your Surprise 💌
+            </button>
+
+            <div
+                id="envelopeMessage"
+                class="envelope-message"
+                style="display:none;"
+            >
+                <h2>One Small Message ❤️</h2>
+
+                <p>
+                    Namma memories enaku romba special.
+                    Indha new year la nalla memories create pannalam.
+                    Happy New Year mama ❤️
+                </p>
+
+                <button id="envelopeNextBtn" class="page-button">
+                    Continue →
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 8. Scratch to Reveal Page -->
+    <section id="scratchPage" class="screen">
+        <div class="page-content scratch-card">
+
+            <h1>A Little Surprise ✨</h1>
+
+            <p>
+                Scratch the card to reveal your hidden message mama ❤️
+            </p>
+
+            <div class="scratch-container">
+
+                <div class="scratch-hidden-message">
+                    <h2>You Are Special ❤️</h2>
+
+                    <p>
+                        Namma memories always special ah irukum.
+                        Here's to a beautiful new year!
+                    </p>
+                </div>
+
+                <canvas id="scratchCanvas"></canvas>
+
+            </div>
+
+            <button
+                id="scratchNextBtn"
+                class="page-button"
+                style="display:none;"
+            >
+                See Our Memories →
+            </button>
+
+        </div>
+    </section>
+
+    <!-- 9. Photo 1 -->
+    <section id="photoPage1" class="screen photo-screen">
+        <img src="images/photo1.jpg" alt="Memory photo 1">
+
+        <div class="photo-caption">
+            A beautiful memory to keep forever ❤️
+        </div>
+
+        <button class="photoNextBtn" data-next="photoPage2">
+            Next Photo →
+        </button>
+    </section>
+
+    <!-- 10. Photo 2 -->
+    <section id="photoPage2" class="screen photo-screen">
+        <img src="images/photo2.jpg" alt="Memory photo 2">
+
+        <div class="photo-caption">
+            Some moments become special memories ✨
+        </div>
+
+        <button class="photoNextBtn" data-next="photoPage3">
+            Next Photo →
+        </button>
+    </section>
+
+    <!-- 11. Photo 3 -->
+    <section id="photoPage3" class="screen photo-screen">
+        <img src="images/photo3.jpg" alt="Memory photo 3">
+
+        <div class="photo-caption">
+            One more memory close to my heart 💗
+        </div>
+
+        <button class="photoNextBtn" data-next="photoPage4">
+            Next Photo →
+        </button>
+    </section>
+
+    <!-- 12. Photo 4 -->
+    <section id="photoPage4" class="screen photo-screen">
+        <img src="images/photo4.jpg" alt="Memory photo 4">
+
+        <div class="photo-caption">
+            Moments worth remembering 🌸
+        </div>
+
+        <button class="photoNextBtn" data-next="photoPage5">
+            Next Photo →
+        </button>
+    </section>
+
+    <!-- 13. Photo 5 -->
+    <section id="photoPage5" class="screen photo-screen">
+        <img src="images/photo5.jpg" alt="Memory photo 5">
+
+        <div class="photo-caption">
+            Every memory has its own story ❤️
+        </div>
+
+        <button class="photoNextBtn" data-next="photoPage6">
+            Next Photo →
+        </button>
+    </section>
+
+    <!-- 14. Photo 6 -->
+    <section id="photoPage6" class="screen photo-screen">
+        <img src="images/photo6.jpg" alt="Memory photo 6">
+
+        <div class="photo-caption">
+            Here's to more happy memories ✨
+        </div>
+
+        <button class="photoNextBtn" data-next="finalPage">
+            Final Surprise →
+        </button>
+    </section>
+
+    <!-- 15. Final Photo 7 -->
+    <section id="finalPage" class="screen photo-screen">
+        <img src="images/photo7.jpg" alt="Our final memory">
+
+        <div class="final-message">
+            <h2>Happy New Year 2027 ❤️</h2>
+
+            <p>Vara pora year la happy ah erupom mama.</p>
+
+            <p>
+                Past la nadantha mistakes la accept panikiren.
+                Better ah move forward aaganum nu aasai paduren.
+            </p>
+
+            <p>Thank you for all our memories ❤️</p>
+        </div>
+    </section>
+
+    <!-- YouTube background music API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <!-- Your JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
