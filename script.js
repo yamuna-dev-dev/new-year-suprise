@@ -11,7 +11,10 @@ const photoPages = [
     "finalPage"
 ];
 
-// Both songs
+// =====================================
+// EXISTING TWO-SONG MUSIC CODE
+// =====================================
+
 const SONG_IDS = [
     "biC6AhD_c_Y",
     "r2EfPCetekk"
@@ -102,7 +105,10 @@ function startBackgroundMusic() {
     }
 }
 
-// Show pages without stopping music
+// =====================================
+// SHOW PAGES
+// =====================================
+
 function showPage(pageId) {
     screens.forEach(screen => {
         screen.classList.remove("active");
@@ -117,36 +123,50 @@ function showPage(pageId) {
     window.scrollTo(0, 0);
 }
 
-// Welcome page
+// =====================================
+// 1. WELCOME PAGE
+// =====================================
+
 document.getElementById("openBtn").addEventListener("click", () => {
     showPage("letterPage");
 });
 
-// Letter page
+// =====================================
+// 2. APOLOGY LETTER
+// =====================================
+
 document.getElementById("letterNextBtn").addEventListener("click", () => {
     showPage("congratsPage");
 
-    // Start both songs after clicking Next
+    // Start the existing two songs.
     startBackgroundMusic();
 });
 
-// Congratulations page
+// =====================================
+// 3. CONGRATULATIONS
+// =====================================
+
 document.getElementById("memoriesStartBtn").addEventListener("click", () => {
     showPage("envelopePage");
 });
 
-// Secret Envelope
+// =====================================
+// 4. SECRET ENVELOPE
+// =====================================
+
 document.getElementById("openEnvelopeBtn").addEventListener("click", () => {
     document.getElementById("envelopeMessage").style.display = "block";
     document.getElementById("openEnvelopeBtn").style.display = "none";
 });
 
-// Continue from envelope to first photo
 document.getElementById("envelopeNextBtn").addEventListener("click", () => {
     showPage("photoPage1");
 });
 
-// Next photo buttons
+// =====================================
+// 5. PHOTO NEXT BUTTONS
+// =====================================
+
 document.querySelectorAll(".photoNextBtn").forEach(button => {
     button.addEventListener("click", () => {
         const nextPage = button.dataset.next;
@@ -157,7 +177,9 @@ document.querySelectorAll(".photoNextBtn").forEach(button => {
     });
 });
 
-/* ===== NEW YEAR COUNTDOWN ===== */
+// =====================================
+// 6. NEW YEAR COUNTDOWN
+// =====================================
 
 function updateNewYearCountdown() {
     const countdown = document.getElementById("newYearCountdown");
@@ -174,12 +196,15 @@ function updateNewYearCountdown() {
     }
 
     const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
     const hours = Math.floor(
         (difference / (1000 * 60 * 60)) % 24
     );
+
     const minutes = Math.floor(
         (difference / (1000 * 60)) % 60
     );
+
     const seconds = Math.floor(
         (difference / 1000) % 60
     );
