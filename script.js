@@ -124,61 +124,13 @@ document.getElementById("openBtn").addEventListener("click", () => {
 
 // Letter page
 document.getElementById("letterNextBtn").addEventListener("click", () => {
-    showPage("passwordPage");
+    showPage("congratsPage");
+
+    // Start both songs after clicking Next
+    startBackgroundMusic();
 });
 
-// Password
-document.getElementById("passwordBtn").addEventListener("click", () => {
-    const password = document.getElementById("mainPassword").value.trim();
-    const error = document.getElementById("passwordError");
-
-    if (password === "04291012") {
-        error.textContent = "";
-        showPage("questionOne");
-    } else {
-        error.textContent = "Wrong password. Try again!";
-    }
-});
-
-// First question
-document.getElementById("answerOneBtn").addEventListener("click", () => {
-    const answer = document.getElementById("answerOne").value
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, " ");
-
-    const error = document.getElementById("answerOneError");
-
-    if (answer === "september 27 2026") {
-        error.textContent = "";
-        showPage("questionTwo");
-    } else {
-        error.textContent = "Try again mama ❤️";
-    }
-});
-
-// Second question
-document.getElementById("answerTwoBtn").addEventListener("click", () => {
-    const answer = document.getElementById("answerTwo").value
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, " ");
-
-    const error = document.getElementById("answerTwoError");
-
-    if (answer === "september 18 2026") {
-        error.textContent = "";
-
-        // Start both songs after all questions are completed
-        startBackgroundMusic();
-
-        showPage("congratsPage");
-    } else {
-        error.textContent = "Think once more mama 🌸";
-    }
-});
-
-// Start memories - open envelope first
+// Congratulations page
 document.getElementById("memoriesStartBtn").addEventListener("click", () => {
     showPage("envelopePage");
 });
@@ -189,80 +141,10 @@ document.getElementById("openEnvelopeBtn").addEventListener("click", () => {
     document.getElementById("openEnvelopeBtn").style.display = "none";
 });
 
-// Continue to scratch card
+// Continue from envelope to first photo
 document.getElementById("envelopeNextBtn").addEventListener("click", () => {
-    showPage("scratchPage");
+    showPage("photoPage1");
 });
-
-// Scratch card
-const scratchCanvas = document.getElementById("scratchCanvas");
-
-if (scratchCanvas) {
-    const ctx = scratchCanvas.getContext("2d");
-    const scratchNextBtn = document.getElementById("scratchNextBtn");
-
-    scratchCanvas.width = 320;
-    scratchCanvas.height = 180;
-
-    // Draw scratch cover
-    const gradient = ctx.createLinearGradient(0, 0, 320, 180);
-    gradient.addColorStop(0, "#d9a7ff");
-    gradient.addColorStop(1, "#8050a8");
-
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, 320, 180);
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 22px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("Scratch Here ✨", 160, 100);
-
-    let isScratching = false;
-    let scratchCount = 0;
-
-    function scratch(e) {
-        if (!isScratching) return;
-
-        const rect = scratchCanvas.getBoundingClientRect();
-
-        const x = (e.clientX - rect.left) *
-            (scratchCanvas.width / rect.width);
-
-        const y = (e.clientY - rect.top) *
-            (scratchCanvas.height / rect.height);
-
-        ctx.globalCompositeOperation = "destination-out";
-        ctx.beginPath();
-        ctx.arc(x, y, 22, 0, Math.PI * 2);
-        ctx.fill();
-
-        scratchCount++;
-
-        if (scratchCount > 18) {
-            scratchNextBtn.style.display = "inline-block";
-        }
-    }
-
-    scratchCanvas.addEventListener("pointerdown", (e) => {
-        isScratching = true;
-        scratchCanvas.setPointerCapture(e.pointerId);
-        scratch(e);
-    });
-
-    scratchCanvas.addEventListener("pointermove", scratch);
-
-    scratchCanvas.addEventListener("pointerup", () => {
-        isScratching = false;
-    });
-
-    scratchCanvas.addEventListener("pointercancel", () => {
-        isScratching = false;
-    });
-
-    scratchNextBtn.addEventListener("click", () => {
-        showPage("photoPage1");
-    });
-}
 
 // Next photo buttons
 document.querySelectorAll(".photoNextBtn").forEach(button => {
